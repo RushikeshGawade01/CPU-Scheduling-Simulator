@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU & I/O Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CPU & I/O Scheduling Simulator</h1>
+            <p>CPU Scheduler: SRTN (Shortest Remaining Time Next) | I/O Scheduler: FCFS (First Come First Served)</p>
+        </header>
+        
+        <div class="input-section">
+            <h2>Process Input</h2>
+            <div class="input-form">
+                <div class="input-group">
+                    <label for="pid">Process ID:</label>
+                    <input type="text" id="pid" placeholder="P1, P2, etc." required>
+                </div>
+                <div class="input-group">
+                    <label for="arrival-time">Arrival Time:</label>
+                    <input type="number" id="arrival-time" min="0" value="0" required>
+                </div>
+                <div class="input-group">
+                    <label for="cpu-burst">Total CPU Burst:</label>
+                    <input type="number" id="cpu-burst" min="1" value="5" required>
+                </div>
+                <div class="input-group io-requests-group">
+                    <label for="io-requests">I/O Requests:</label>
+                    <textarea id="io-requests" rows="3" placeholder="Format: CPU time,I/O burst&#10;Example: 2,3&#10;Multiple: 2,3;4,2"></textarea>
+                    <span class="help-text">Format: CPU time,I/O burst;CPU time,I/O burst</span>
+                    <span class="help-text">CPU time must be less than total CPU burst</span>
+                </div>
+                <div class="button-group">
+                    <button id="add-process" class="btn-primary">Add Process</button>
+                    <button id="clear-processes" class="btn-secondary">Clear All</button>
+                </div>
+            </div>
+            
+            <div class="process-table-container">
+                <h3>Process Table</h3>
+                <table id="process-table">
+                    <thead>
+                        <tr>
+                            <th>PID</th>
+                            <th>Arrival Time</th>
+                            <th>CPU Burst</th>
+                            <th>I/O Requests</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="process-table-body">
+                        <!-- Processes will be added here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="control-panel">
+            <button id="start-simulation" class="btn-primary">Start Simulation</button>
+            <button id="pause-simulation" class="btn-primary" disabled>Pause</button>
+            <button id="reset-simulation" class="btn-secondary">Reset</button>
+            <div class="time-control">
+                <label for="sim-speed">Simulation Speed:</label>
+                <input type="range" id="sim-speed" min="50" max="1000" step="50" value="500">
+                <span id="speed-value">500ms</span>
+            </div>
+            <div class="current-time">Current Time: <span id="current-time-value">0</span></div>
+        </div>
+
+        <div class="simulation-area">
+            <div class="queues-section">
+                <div class="queue-box">
+                    <h3>Ready Queue (CPU)</h3>
+                    <div id="ready-queue" class="queue"></div>
+                </div>
+                <div class="queue-box">
+                    <h3>Blocked Queue (I/O)</h3>
+                    <div id="io-queue" class="queue"></div>
+                </div>
+            </div>
+            
+            <div class="gantt-section">
+                <div class="gantt-container">
+                    <h3>CPU Gantt Chart</h3>
+                    <div id="cpu-gantt" class="gantt-chart">
+                        <div class="timeline" id="cpu-timeline"></div>
+                        <div class="chart-content" id="cpu-chart-content"></div>
+                    </div>
+                </div>
+                <div class="gantt-container">
+                    <h3>I/O Gantt Chart</h3>
+                    <div id="io-gantt" class="gantt-chart">
+                        <div class="timeline" id="io-timeline"></div>
+                        <div class="chart-content" id="io-chart-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="results-section">
+            <h2>Process Metrics</h2>
+            <table id="metrics-table">
+                <thead>
+                    <tr>
+                        <th>PID</th>
+                        <th>Arrival Time</th>
+                        <th>Completion Time</th>
+                        <th>CPU Burst</th>
+                        <th>Total I/O Burst</th>
+                        <th>Turnaround Time</th>
+                        <th>Waiting Time</th>
+                    </tr>
+                </thead>
+                <tbody id="metrics-table-body">
+                    <!-- Metrics will be added here -->
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="5">Average:</td>
+                        <td id="avg-turnaround">0</td>
+                        <td id="avg-waiting">0</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        
+        <div class="resource-limits-section">
+            <h2>System Resource Limits</h2>
+            <div class="resource-limits">
+                <div class="limit-item">
+                    <h3>Maximum Processes</h3>
+                    <p>32 processes</p>
+                    <p class="limit-description">The maximum number of processes the system can handle simultaneously.</p>
+                </div>
+                <div class="limit-item">
+                    <h3>Maximum CPU Burst</h3>
+                    <p>100 time units</p>
+                    <p class="limit-description">The maximum CPU burst time allowed for a single process.</p>
+                </div>
+                <div class="limit-item">
+                    <h3>Maximum I/O Requests</h3>
+                    <p>10 per process</p>
+                    <p class="limit-description">The maximum number of I/O requests permitted per process.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="event-log-section">
+            <h2>Event Log</h2>
+            <div id="event-log" class="event-log"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
